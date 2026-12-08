@@ -734,6 +734,53 @@ document.getElementById("cancel-modal").addEventListener("click", closeCourseMod
 // We will add permanent browser storage later.
 let editingCourseId = null;
 let courses = [];
+const STORAGE_KEY = "gradelab-courses";
+function saveCourses() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
+}
+function loadCourses() {
+    try {
+        const savedCourses = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedCourses) {
+            courses = [];
+            return;
+        }
+
+        const parsedCourses = JSON.parse(savedCourses);
+
+        if (!Array.isArray(parsedCourses)) {
+            throw new Error("Saved courses must be an array.");
+        }
+
+        courses = parsedCourses.filter(course => {
+            try {
+                if (
+                    !course ||
+                    typeof course.id !== "string" ||
+                    typeof course.name !== "string" ||
+                    typeof course.code !== "string" ||
+                    !Number.isFinite(course.targetGrade) ||
+                    course.targetGrade < 0 ||
+                    course.targetGrade > 100 ||
+                    !Number.isFinite(course.extraCredit ?? 0) ||
+                    (course.extraCredit ?? 0) < 0
+                ) {
+                    return false;
+                }
+
+                GradeLab.calculateCourseSummary(course);
+                return true;
+            } catch {
+                return false;
+            }
+        });
+
+    } catch (error) {
+        console.error("Could not load saved courses:", error);
+        courses = [];
+    }
+}
 
 
 // Save a new course when the form is submitted.
@@ -788,6 +835,7 @@ courseForm.addEventListener("submit", function (event) {
     }
 
     editingCourseId = null;
+    saveCourses();
 
     // Refresh the dashboard.
     renderCourses();
@@ -954,6 +1002,6 @@ function deleteCourse(courseId) {
 
     courses = courses.filter(course => course.id !== courseId);
 
+    saveCourses();
     renderCourses();
 }
-
