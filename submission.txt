@@ -1,0 +1,5 @@
+
+option: web
+repo: https://github.com/k-anisha/gradelab
+page: https://k-anisha.github.io/gradelab/documentation.html
+app: https://k-anisha.github.io/gradelab/
