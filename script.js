@@ -985,6 +985,41 @@ function renderCourses() {
 
     <p class="what-if-result"></p>
 </div>
+
+<div class="target-calculator">
+    <h4>Target grade calculator</h4>
+
+    <label>Desired final grade (%)</label>
+    <input
+        type="number"
+        class="target-grade-input"
+        min="0"
+        max="100"
+        step="0.1"
+        value="${course.targetGrade}"
+    >
+
+    <label>Remaining category</label>
+<select class="target-category">
+    <option value="">Select a remaining category</option>
+
+    ${course.categories
+                .filter(category =>
+                    category.score === null || category.score === undefined
+                )
+                .map(category => `
+            <option value="${escapeHTML(category.id)}">
+                ${escapeHTML(category.name)} (${category.weight}%)
+            </option>
+        `).join("")}
+</select>
+
+    <button type="button" class="target-calculate-button">
+        Calculate required score
+    </button>
+
+    <p class="target-result"></p>
+</div>
         `;
 
 
@@ -1044,8 +1079,55 @@ function renderCourses() {
             result.textContent = `Projected final grade: ${finalGrade.toFixed(2)}%`;
         });
 
+        const targetButton = card.querySelector(".target-calculate-button");
+
+        targetButton.addEventListener("click", () => {
+            const targetInput = card.querySelector(".target-grade-input");
+            const categorySelect = card.querySelector(".target-category");
+            const result = card.querySelector(".target-result");
+
+            const targetGrade = Number(targetInput.value);
+            const categoryId = categorySelect.value;
+
+            if (
+                targetInput.value === "" ||
+                !GradeLab.isValidScore(targetGrade)
+            ) {
+                result.textContent = "Please enter a target between 0 and 100.";
+                return;
+            }
+
+            if (!categoryId) {
+                result.textContent = "There are no remaining categories to calculate.";
+                return;
+            }
+
+            const calculation = GradeLab.calculateRequiredScore(
+                course.categories,
+                targetGrade,
+                categoryId,
+                course.extraCredit || 0
+            );
+
+            if (calculation.status === "insufficient_data") {
+                result.textContent =
+                    "Enter scores for these categories first: " +
+                    calculation.missingCategories.join(", ");
+            } else if (calculation.status === "already_achieved") {
+                result.textContent =
+                    "You've already achieved your target! You need 0% on this category.";
+            } else if (calculation.status === "unattainable") {
+                result.textContent =
+                    "Unfortunately, this target isn't achievable, even with 100%.";
+            } else if (calculation.status === "achievable") {
+                result.textContent =
+                    `You need ${calculation.requiredScore.toFixed(2)}% on this category.`;
+            }
+        });
+
         container.appendChild(card);
     });
+
 }
 
 
