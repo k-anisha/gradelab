@@ -1172,3 +1172,172 @@ a {
     color: #315d40;
     line-height: 1.5;
 }
+
+/* Documentation page */
+
+.documentation-header {
+    background: #fff;
+    border-bottom: 1px solid #e8ece6;
+    padding: 18px 6%;
+}
+
+.documentation-nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.documentation-logo {
+    color: #315d40;
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.documentation-app-link {
+    color: #315d40;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.documentation-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+}
+
+.documentation-hero {
+    padding: 45px 0;
+    border-bottom: 1px solid #e3e9df;
+}
+
+.documentation-eyebrow {
+    color: #64856a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.documentation-hero h1 {
+    margin: 12px 0;
+    color: #263b2d;
+    font-size: 48px;
+}
+
+.documentation-hero>p:last-child {
+    max-width: 650px;
+    color: #647267;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.documentation-section {
+    margin-top: 42px;
+}
+
+.documentation-section h2 {
+    margin-bottom: 18px;
+    color: #263b2d;
+    font-size: 25px;
+}
+
+.documentation-section p {
+    color: #59665c;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.documentation-feature {
+    margin: 18px 0;
+    padding: 18px 20px;
+    background: #f5f7f3;
+    border: 1px solid #e3e9df;
+    border-radius: 10px;
+}
+
+.documentation-feature h3 {
+    margin: 0 0 8px;
+    color: #315d40;
+    font-size: 16px;
+}
+
+.documentation-feature p {
+    margin: 0;
+}
+
+.documentation-steps {
+    padding-left: 24px;
+}
+
+.documentation-steps li {
+    margin-bottom: 20px;
+    padding-left: 8px;
+    color: #315d40;
+}
+
+.documentation-steps li strong {
+    color: #263b2d;
+}
+
+.documentation-steps li p {
+    margin: 5px 0 0;
+}
+
+.documentation-table {
+    width: 100%;
+    margin: 22px 0;
+    border-collapse: collapse;
+    background: white;
+}
+
+.documentation-table th,
+.documentation-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #e3e9df;
+    text-align: left;
+    font-size: 14px;
+}
+
+.documentation-table th {
+    background: #f5f7f3;
+    color: #315d40;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .documentation-container {
+        padding: 30px 18px 60px;
+    }
+
+    .documentation-hero h1 {
+        font-size: 38px;
+    }
+
+    .documentation-table th,
+    .documentation-table td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+}
+
+.documentation-screenshot {
+    margin: 24px 0;
+}
+
+.documentation-screenshot h3 {
+    color: #315d40;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.documentation-screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e3e9df;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeLab | Documentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="documentation-header">
+        <div class="documentation-nav">
+            <a href="index.html" class="documentation-logo">GradeLab</a>
+            <a href="index.html" class="documentation-app-link">Open App →</a>
+        </div>
+    </header>
+
+    <main class="documentation-container">
+
+        <section class="documentation-hero">
+            <p class="documentation-eyebrow">DSC 190 PROJECT</p>
+            <h1>GradeLab</h1>
+            <p>
+                A browser-based course grade simulator that helps students
+                understand their academic progress and plan for upcoming assessments.
+            </p>
+        </section>
+
+        <section class="documentation-section">
+            <h2>About the Project</h2>
+            <p>
+                GradeLab is a lightweight academic planning tool designed to help
+                students understand how individual assignment and exam scores
+                contribute to their overall course grades.
+            </p>
+            <p>
+                Many students rely on spreadsheets or manually calculate weighted
+                averages to estimate their academic standing. GradeLab brings these
+                calculations into one interactive interface, allowing students to
+                track multiple courses, experiment with hypothetical scores, and
+                identify what they need to achieve their desired final grades.
+            </p>
+        </section>
+
+        <section class="documentation-section">
+            <h2>Features</h2>
+
+            <div class="documentation-feature">
+                <h3>Course Management</h3>
+                <p>
+                    Create, edit, and delete courses. Each course can have its own
+                    grading categories, weights, scores, and target grade.
+                </p>
+            </div>
+
+            <div class="documentation-feature">
+                <h3>Weighted Grade Calculations</h3>
+                <p>
+                    Automatically calculate current grades using completed
+                    categories and their relative weights. Track how much of
+                    each course has been graded.
+                </p>
+            </div>
+
+            <div class="documentation-feature">
+                <h3>What-If Analysis</h3>
+                <p>
+                    Experiment with hypothetical assessment scores to see
+                    how different outcomes affect your projected final grade.
+                </p>
+            </div>
+
+            <div class="documentation-feature">
+                <h3>Target Grade Calculator</h3>
+                <p>
+                    Choose a desired final grade and calculate the score needed
+                    on a remaining assessment to reach that target.
+                </p>
+            </div>
+
+            <div class="documentation-feature">
+                <h3>Persistent Storage</h3>
+                <p>
+                    Course information is saved in the browser using localStorage,
+                    allowing students to return to their courses after refreshing
+                    or reopening the application in the same browser.
+                </p>
+            </div>
+        </section>
+        <section class="documentation-section">
+            <h2>How to Use GradeLab</h2>
+
+            <ol class="documentation-steps">
+                <li>
+                    <strong>Create a course.</strong>
+                    <p>
+                        Select "Add a course" and enter a course name,
+                        optional course code, and desired target grade.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Define grading categories.</strong>
+                    <p>
+                        Add categories such as homework, quizzes, midterms,
+                        and final exams. Assign each category a weight.
+                        All category weights must sum to 100%.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Enter existing scores.</strong>
+                    <p>
+                        Enter scores for completed assessments. Leave
+                        ungraded categories blank.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Track your progress.</strong>
+                    <p>
+                        View your current grade and the percentage of
+                        course weight that has been graded.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Experiment with hypothetical scores.</strong>
+                    <p>
+                        Use the What-If simulator to see how a hypothetical
+                        score changes your projected final grade.
+                    </p>
+                </li>
+
+                <li>
+                    <strong>Calculate your target score.</strong>
+                    <p>
+                        Enter a desired final grade and select a remaining
+                        assessment to calculate the score needed to reach it.
+                    </p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="documentation-section">
+            <h2>Example: Calculating a Final Grade</h2>
+
+            <p>
+                Consider a course with the following grading structure:
+            </p>
+
+            <table class="documentation-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Weight</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Homework</td>
+                        <td>20%</td>
+                        <td>95%</td>
+                    </tr>
+                    <tr>
+                        <td>Midterm 1</td>
+                        <td>25%</td>
+                        <td>90%</td>
+                    </tr>
+                    <tr>
+                        <td>Midterm 2</td>
+                        <td>25%</td>
+                        <td>85%</td>
+                    </tr>
+                    <tr>
+                        <td>Final Exam</td>
+                        <td>30%</td>
+                        <td>Not yet graded</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                The current grade, calculated using completed categories,
+                is approximately <strong>89.64%</strong>.
+            </p>
+
+            <p>
+                If the student hypothetically earns 95% on the final exam,
+                their projected final grade becomes <strong>91.25%</strong>.
+            </p>
+
+            <p>
+                To achieve a 92% final grade, the student would need
+                approximately <strong>97.50%</strong> on the final exam.
+            </p>
+        </section>
+        <section class="documentation-section">
+            <h2>Application Screenshots</h2>
+            <p>
+                The following screenshots demonstrate GradeLab's
+                course management and grade-planning features.
+            </p>
+
+            <div class="documentation-screenshot">
+                <h3>Course Dashboard</h3>
+                <img src="screenshots/classes_overview.png" alt="GradeLab dashboard displaying multiple courses">
+            </div>
+
+            <div class="documentation-screenshot">
+                <h3>Creating a Course</h3>
+                <img src="screenshots/class_adding.png" alt="GradeLab course creation form">
+            </div>
+
+            <div class="documentation-screenshot">
+                <h3>Grade Planning Tools</h3>
+                <img src="screenshots/what_ifs.png" alt="GradeLab what-if simulator and target grade calculator">
+            </div>
+        </section>
+
+        <section class="documentation-section">
+            <h2>Project Links</h2>
+            <p>
+                <a href="index.html">Open GradeLab</a>
+            </p>
+            <p>
+                <a href="https://github.com/k-anisha/gradelab">
+                    View GitHub Repository
+                </a>
+            </p>
+        </section>
+    </main>
+
+</body>
+
+</html>
