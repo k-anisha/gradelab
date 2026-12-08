@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GradeLab - Your personal course grade simulator.">
+    <title>GradeLab | Academic Dashboard</title>
+
+    <!-- Website styling -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Application logic (we will implement this next) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Navigation -->
+        <header class="topbar">
+            <a href="#" class="brand">
+                <div class="brand-icon">G</div>
+                <span>Grade<span class="brand-accent">Lab</span></span>
+            </a>
+
+            <nav class="top-nav">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#courses" class="nav-link">My Courses</a>
+            </nav>
+
+            <div class="topbar-right">
+                <span class="semester-label">Your academic workspace</span>
+                <div class="profile-icon">GL</div>
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR ACADEMIC WORKSPACE</p>
+                    <h1>Academic overview</h1>
+                    <p class="welcome-description">
+                        Keep track of your grades, explore possibilities,
+                        and stay on top of your academic goals.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="add-course-btn">
+                    <span>+</span> Add a course
+                </button>
+            </section>
+
+
+            <!-- Overview Statistics -->
+            <section class="stats-grid" aria-label="Academic statistics">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total courses</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+                    <h2 id="total-courses">2</h2>
+                    <p class="stat-description">Courses being tracked</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Overall average</span>
+                        <span class="stat-icon green">↗</span>
+                    </div>
+                    <h2 id="overall-average">90.9%</h2>
+                    <p class="stat-description">Across your courses</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Courses on target</span>
+                        <span class="stat-icon orange">◎</span>
+                    </div>
+                    <h2 id="courses-on-target">1/2</h2>
+                    <p class="stat-description">Meeting your target grade</p>
+                </article>
+
+            </section>
+
+
+            <!-- Courses Section -->
+            <section class="courses-section" id="courses">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR CLASSES</p>
+                        <h2>Your courses</h2>
+                        <p class="section-description">
+                            Monitor your performance and experiment
+                            with hypothetical grades.
+                        </p>
+                    </div>
+
+                    <span class="course-count" id="course-count">2 courses</span>
+                </div>
+
+
+                <!-- JavaScript will eventually populate this container -->
+                <div class="courses-grid" id="courses-container">
+
+                    <!-- Example Course 1 -->
+                    <article class="course-card">
+
+                        <div class="course-card-header">
+                            <div class="course-symbol symbol-blue">DS</div>
+                            <span class="status-badge status-on-track">
+                                On track
+                            </span>
+                        </div>
+
+                        <p class="course-code">DSC 101</p>
+                        <h3>Introduction to Data Science</h3>
+
+                        <div class="grade-display">
+                            <div>
+                                <span class="grade-number">93.2%</span>
+                                <p class="grade-caption">Current grade</p>
+                            </div>
+                            <div class="target-display">
+                                <span class="target-label">Target</span>
+                                <strong>93%</strong>
+                            </div>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill fill-green" style="width: 93.2%"></div>
+                        </div>
+
+                        <div class="course-card-footer">
+                            <span>4 grading categories</span>
+                            <button class="text-button">View details →</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Example Course 2 -->
+                    <article class="course-card">
+
+                        <div class="course-card-header">
+                            <div class="course-symbol symbol-purple">MA</div>
+                            <span class="status-badge status-below">
+                                Below target
+                            </span>
+                        </div>
+
+                        <p class="course-code">MATH 173A</p>
+                        <h3>Optimization Methods</h3>
+
+                        <div class="grade-display">
+                            <div>
+                                <span class="grade-number">88.5%</span>
+                                <p class="grade-caption">Current grade</p>
+                            </div>
+                            <div class="target-display">
+                                <span class="target-label">Target</span>
+                                <strong>93%</strong>
+                            </div>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill fill-orange" style="width: 88.5%"></div>
+                        </div>
+
+                        <div class="course-card-footer">
+                            <span>3 grading categories</span>
+                            <button class="text-button">View details →</button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Add Course Card -->
+                    <button class="add-course-card" id="add-course-card">
+                        <span class="add-icon">+</span>
+                        <strong>Add a new course</strong>
+                        <span>Create a custom grading structure</span>
+                    </button>
+
+                </div>
+
+                <!-- Empty state for when no courses exist -->
+                <div class="empty-state" id="empty-state" hidden>
+                    <div class="empty-icon">▤</div>
+                    <h3>No courses yet</h3>
+                    <p>
+                        Add your first course to start tracking grades
+                        and exploring different scenarios.
+                    </p>
+                    <button class="primary-button" id="empty-add-course-btn">
+                        + Create your first course
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- Information Section -->
+            <section class="info-banner">
+                <div class="info-icon">✦</div>
+                <div>
+                    <h3>Make every grade count.</h3>
+                    <p>
+                        Use the what-if simulator to explore how future
+                        assessments can affect your final course grade.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+
+        <!-- Add Course Modal: functionality will be added later -->
+        <div class="modal-overlay" id="course-modal" hidden>
+            <div class="modal">
+
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">COURSE SETUP</p>
+                        <h2>Add a new course</h2>
+                    </div>
+
+                    <button class="close-modal" id="close-modal" aria-label="Close modal">×</button>
+                </div>
+
+                <form id="course-form">
+
+                    <label for="course-name">Course name</label>
+                    <input type="text" id="course-name" placeholder="e.g. Introduction to Statistics" required>
+
+                    <label for="course-code-input">Course code (optional)</label>
+                    <input type="text" id="course-code-input" placeholder="e.g. MATH 181A">
+
+                    <label for="target-grade">Target final grade (%)</label>
+                    <input type="number" id="target-grade" min="0" max="100" step="0.1" value="93" required>
+
+                    <div class="modal-actions">
+                        <button type="button" class="secondary-button" id="cancel-modal">Cancel</button>
+                        <button type="submit" class="primary-button">
+                            Create course
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>GradeLab</span>
+            <span>Built for students, by students.</span>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
