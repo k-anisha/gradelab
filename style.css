@@ -1030,3 +1030,74 @@ a {
         gap: 6px;
     }
 }
+
+/* What-if grade simulator */
+
+.what-if-section {
+    margin-top: 22px;
+    padding: 16px;
+    background: #f5f7f3;
+    border: 1px solid #e3e9df;
+    border-radius: 12px;
+}
+
+.what-if-section h4 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #263b2d;
+}
+
+.what-if-section label {
+    display: block;
+    margin: 10px 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #647267;
+}
+
+.what-if-section select,
+.what-if-section input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #dce4da;
+    border-radius: 8px;
+    background: #fff;
+    color: #263b2d;
+    font: inherit;
+    font-size: 13px;
+}
+
+.what-if-section select:focus,
+.what-if-section input:focus {
+    outline: none;
+    border-color: #719477;
+    box-shadow: 0 0 0 3px rgba(113, 148, 119, 0.12);
+}
+
+.what-if-button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #315d40;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.what-if-button:hover {
+    background: #244832;
+}
+
+.what-if-result {
+    margin: 12px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #315d40;
+    line-height: 1.5;
+}

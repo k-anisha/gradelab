@@ -956,6 +956,35 @@ function renderCourses() {
                 <span>${progress.toFixed(0)}% graded</span>
                 <span>Target: ${course.targetGrade}%</span>
             </div>
+
+            <div class="what-if-section">
+    <h4>What if?</h4>
+
+    <label>Choose a category</label>
+    <select class="what-if-category">
+        ${course.categories.map(category => `
+            <option value="${escapeHTML(category.id)}">
+                ${escapeHTML(category.name)}
+            </option>
+        `).join("")}
+    </select>
+
+    <label>Hypothetical score (%)</label>
+    <input
+        type="number"
+        class="what-if-score"
+        min="0"
+        max="100"
+        step="0.1"
+        placeholder="e.g. 95"
+    >
+
+    <button type="button" class="what-if-button">
+        Calculate projected grade
+    </button>
+
+    <p class="what-if-result"></p>
+</div>
         `;
 
 
@@ -983,6 +1012,37 @@ function renderCourses() {
         actions.appendChild(deleteButton);
         card.appendChild(actions);
 
+        const whatIfButton = card.querySelector(".what-if-button");
+
+        whatIfButton.addEventListener("click", () => {
+            const categoryId = card.querySelector(".what-if-category").value;
+            const scoreInput = card.querySelector(".what-if-score");
+            const result = card.querySelector(".what-if-result");
+
+            const hypotheticalScore = Number(scoreInput.value);
+
+            if (
+                scoreInput.value === "" ||
+                !GradeLab.isValidScore(hypotheticalScore)
+            ) {
+                result.textContent = "Please enter a score between 0 and 100.";
+                return;
+            }
+
+            const projectedGrade = GradeLab.calculateProjectedGrade(
+                course.categories,
+                { [categoryId]: hypotheticalScore }
+            );
+
+            if (projectedGrade === null) {
+                result.textContent = "Enter scores for all other categories first.";
+                return;
+            }
+
+            const finalGrade = projectedGrade + (course.extraCredit || 0);
+
+            result.textContent = `Projected final grade: ${finalGrade.toFixed(2)}%`;
+        });
 
         container.appendChild(card);
     });
