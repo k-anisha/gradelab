@@ -658,6 +658,10 @@ const courseForm = document.getElementById("course-form");
 // Open the modal to create a new course.
 
 function openCourseModal(course = null) {
+    if (!course || !Array.isArray(course.categories)) {
+        course = null;
+    }
+
     courseForm.reset();
     categoriesList.innerHTML = "";
     weightError.textContent = "";
